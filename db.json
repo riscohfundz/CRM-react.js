@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "ridwanadekunle128@gmail.com",
+      "password": "123456",
+      "role": "admin"
+    }
+  ],
+  "customers": [
+    {
+      "id": "93e823b9-6839-4742-bff9-8b047dcab308",
+      "firstName": "Mia ",
+      "lastName": "Lam",
+      "email": "mialam7@gmail.com",
+      "phone": "2347893456782",
+      "company": "Ahcn Towers",
+      "status": "Inactive"
+    }
+  ],
+  "activities": [],
+  "tasks": [
+    {
+      "id": "1",
+      "name": "Follow up with ABC Corp",
+      "assigned": "Jane",
+      "status": "In Progress"
+    },
+    {
+      "id": "2",
+      "name": "Update customer records",
+      "assigned": "Admin",
+      "status": "Pending"
+    }
+  ]
+}
