@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
 import InputField from "../components/InputField";
+import LogActivity from "../utils/LogActivity";
 
 export default function CreateCustomer() {
   const navigate = useNavigate();
@@ -18,10 +19,16 @@ export default function CreateCustomer() {
     }
   });
 
+  const currentUser = JSON.parse( localStorage.getItem("user"))
   const onSubmit = async (data) => {
     try {
       const newCustomer = { id: uuidv4(), ...data }; 
       const response = await axios.post("http://localhost:3008/customers", newCustomer);
+
+      await LogActivity(
+        currentUser.email,
+         `Created Customer: ${newCustomer.firstName} ${newCustomer.lastName}`);
+         
       if (response && response.status === 201) {
         navigate("/customers");
       }

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import LogActivity from "../utils/LogActivity";
 
 const DeleteCustomer = () => {
   const [customer, setCustomer] = useState(null);
@@ -20,11 +21,16 @@ const DeleteCustomer = () => {
     getSingleData();
   }, [id]);
 
+  const currentUser = JSON.parse(localStorage.getItem("user"));
+
   // Handle delete
   const handleDeleteData = async () => {
     try {
       if (window.confirm("Are you sure you want to delete this customer?")) {
         await axios.delete(`http://localhost:3008/customers/${id}`);
+        await LogActivity(
+          currentUser.email,
+           `Deleted Customer  with id:${id}`)
         navigate("/customers");
       }
     } catch (error) {

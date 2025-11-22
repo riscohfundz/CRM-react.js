@@ -98,7 +98,7 @@ export default function Dashboard() {
                     <p className="font-medium">{act.user}</p>
                     <p className="text-sm text-slate-500">{act.action}</p>
                   </div>
-                  <span className="text-xs text-slate-400">{act.time}</span>
+                  <span className="text-xs text-slate-400">{act.timeStamp}</span>
                 </div>
               ))
             )}

@@ -10,40 +10,106 @@ import CreateCustomer from "./pages/CreateCustomer";
 import Edit from "./pages/Edit";
 import DeleteCustomer from "./pages/DeleteCustomer";
 import Settings from "./pages/Settings";
-import ManageUsers from "./pages/ManageUsers"; // ← added
+import ManageUsers from "./pages/ManageUsers";
 
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 
 const App = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const Protected = ({children}) => (
-    <AdminRoute>
-      <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
-        {children}
-      </Layout>
-    </AdminRoute>
-  )
 
   return (
-     <Routes>
+    <Routes>
       {/* Public Pages */}
       <Route path="/" element={<SignUp />} />
       <Route path="/login" element={<Login />} />
 
-      {/* Protected Admin Pages */}
-      <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
-      <Route path="/customers" element={<Protected><Customers /></Protected>} />
-      <Route path="/customers/:id" element={<Protected><CustomerDetails /></Protected>} />
-      <Route path="/create-customer" element={<Protected><CreateCustomer /></Protected>} />
-      <Route path="/edit-customer/:id" element={<Protected><Edit /></Protected>} />
-      <Route path="/delete-customer/:id" element={<Protected><DeleteCustomer /></Protected>} />
-      <Route path="/settings" element={<Protected><Settings /></Protected>} />
+      {/* Protected Pages (all logged-in users) */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <Dashboard />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/customers"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <Customers />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/customers/:id"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <CustomerDetails />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/create-customer"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <CreateCustomer />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/edit-customer/:id"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <Edit />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/delete-customer/:id"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <DeleteCustomer />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <ProtectedRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <Settings />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
 
-      {/* Admin Manage Users */}
-      <Route path="/manage-users" element={<Protected><ManageUsers /></Protected>} />
+      {/* Admin-only page */}
+      <Route
+        path="/manage-users"
+        element={
+          <AdminRoute>
+            <Layout sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
+              <ManageUsers />
+            </Layout>
+          </AdminRoute>
+        }
+      />
     </Routes>
-  )
-}
+  );
+};
 
 export default App;

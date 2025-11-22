@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate, useParams } from "react-router";
 import InputField from "../components/InputField";
+import LogActivity from "../utils/LogActivity";
 
 export default function Edit() {
   const { id } = useParams();
@@ -23,9 +24,15 @@ export default function Edit() {
     fetchCustomer();
   }, [id, reset]);
 
+  const currentUser = JSON.parse(localStorage.getItem("user"));
+
   const onSubmit = async (data) => {
     try {
       await axios.put(`http://localhost:3008/customers/${id}`, data);
+
+      await LogActivity(
+        currentUser.email,
+         `Updated Customer ${data.firstName} ${data.lastName}`)
       navigate("/customers");
     } catch (error) {
       console.log(error.message);

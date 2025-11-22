@@ -4,9 +4,10 @@ import * as yup from "yup";
 import InputField from "../components/InputField";
 import { useNavigate, Link } from "react-router";
 import axios from "axios";
+import LogActivity from "../utils/LogActivity";
 
 const schema = yup.object({
-  emailOrUsername: yup.string().required("Email or Username is required"),
+  email: yup.string().email("Invalid email").required("Email is required"),
   password: yup.string().required("Password is required").min(6, "Minimum 6 characters"),
 }).required();
 
@@ -18,14 +19,21 @@ export default function Login() {
 
   const onSubmit = async (data) => {
     try {
-      const emailLogin = await axios.get(
-        `http://localhost:3008/users?email=${data.emailOrUsername}&password=${data.password}`
+      const response = await axios.get(
+        `http://localhost:3008/users?email=${data.email}&password=${data.password}`
       );
 
-      if (emailLogin.data.length > 0) {
-        const user = emailLogin.data[0];
+      if (response.data.length > 0) {
+        const user = response.data[0];
         localStorage.setItem("user", JSON.stringify(user));
+
+        // Log Activity
+        await LogActivity(user.email, "Logged in");
+        console.log(user, "user");
+        
+
         navigate("/dashboard");
+
       } else {
         alert("Invalid email or password");
       }
@@ -41,10 +49,10 @@ export default function Login() {
       <hr />
       <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
         <InputField
-          label="Email or Username"
-          placeholder="Email or Username"
-          register={register("emailOrUsername")}
-          error={errors.emailOrUsername}
+          label="Email"
+          placeholder="Email"
+          register={register("email")}
+          error={errors.email}
           type="text"
         />
         <InputField

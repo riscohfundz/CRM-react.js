@@ -5,6 +5,17 @@
       "email": "ridwanadekunle128@gmail.com",
       "password": "123456",
       "role": "admin"
+    },
+    {
+      "id": "e4d3",
+      "firstName": "Mia",
+      "lastName": "Lam",
+      "email": "mialam7@gmail.com",
+      "password": "123456",
+      "company": "gotech software",
+      "phone": "2348161145047",
+      "notes": "Regular Customer",
+      "role": "user"
     }
   ],
   "customers": [
@@ -18,7 +29,86 @@
       "status": "Inactive"
     }
   ],
-  "activities": [],
+  "activities": [
+    {
+      "id": "9502",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:16:16.603Z"
+    },
+    {
+      "id": "50c7",
+      "user": "ridwanadekunle128@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:17:23.268Z"
+    },
+    {
+      "id": "f984",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:23:31.340Z"
+    },
+    {
+      "id": "72c3",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:23:42.390Z"
+    },
+    {
+      "id": "222e",
+      "user": "ridwanadekunle128@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:24:28.798Z"
+    },
+    {
+      "id": "1ec2",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:28:33.524Z"
+    },
+    {
+      "id": "6022",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:34:06.618Z"
+    },
+    {
+      "id": "6564",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:34:39.594Z"
+    },
+    {
+      "id": "1dd5",
+      "user": "ridwanadekunle128@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:37:18.939Z"
+    },
+    {
+      "id": "1bd9",
+      "user": "ridwanadekunle128@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:37:49.611Z"
+    },
+    {
+      "id": "2e74",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:53:21.785Z"
+    },
+    {
+      "id": "9839",
+      "user": "ridwanadekunle128@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:54:21.288Z"
+    },
+    {
+      "id": "84ba",
+      "user": "mialam7@gmail.com",
+      "action": "Logged in",
+      "timeStamp": "2025-11-22T03:55:11.723Z"
+    }
+  ],
   "tasks": [
     {
       "id": "1",
